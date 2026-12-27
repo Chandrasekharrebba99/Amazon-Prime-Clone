@@ -1,67 +1,30 @@
-import {Component} from 'react'
-import Slider from 'react-slick'
+import {useRef} from 'react'
 import MovieItem from '../MovieItem'
 import './index.css'
 
-import 'slick-carousel/slick/slick.css'
-import 'slick-carousel/slick/slick-theme.css'
-
-class MovieSlider extends Component {
-  constructor(props) {
-    super(props)
-    this.state = {
-      moviesList: props.moviesList,
-    }
+const MoviesSlider = ({moviesList}) => {
+  const track = useRef(null)
+  const scroll = direction => {
+    const element = track.current
+    if (element) element.scrollBy({left: direction * element.clientWidth, behavior: 'smooth'})
   }
 
-  render() {
-    const {moviesList} = this.state
-    console.log(moviesList)
-
-    const settings = {
-      dots: true,
-      infinite: true,
-      speed: 500,
-      slidesToShow: 4,
-      slidesToScroll: 4,
-      initialSlide: 0,
-      responsive: [
-        {
-          breakpoint: 1024,
-          settings: {
-            slidesToShow: 3,
-            slidesToScroll: 3,
-            infinite: true,
-            dots: true,
-          },
-        },
-        {
-          breakpoint: 600,
-          settings: {
-            slidesToShow: 2,
-            slidesToScroll: 2,
-            initialSlide: 2,
-          },
-        },
-        {
-          breakpoint: 480,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-          },
-        },
-      ],
-    }
-    return (
-      <div className="slider-container">
-        <Slider {...settings}>
-          {moviesList.map(arr => (
-            <MovieItem arr={arr} key={arr.id} />
-          ))}
-        </Slider>
+  if (moviesList.length === 0) return <p>No videos available.</p>
+  return (
+    <div className="slider-container">
+      <div className="slider-track" ref={track}>
+        {moviesList.map((movie, index) => (
+          <MovieItem arr={movie} number={index + 1} key={movie.id} />
+        ))}
       </div>
-    )
-  }
+      {moviesList.length > 1 && (
+        <div className="slider-controls">
+          <button type="button" onClick={() => scroll(-1)}>Previous videos</button>
+          <button type="button" onClick={() => scroll(1)}>Next videos</button>
+        </div>
+      )}
+    </div>
+  )
 }
 
-export default MovieSlider
+export default MoviesSlider

@@ -1,47 +1,41 @@
-// Write your code here
-import {IoMdClose} from 'react-icons/io'
-import Popup from 'reactjs-popup'
+import {useEffect, useRef, useState} from 'react'
 import VideoPlayer from '../VideoPlayer'
-
-import 'reactjs-popup/dist/index.css'
-
 import './index.css'
 
-const MovieItem = props => {
-  const {arr} = props
-  const {thumbnailUrl, videoUrl, categoryId} = arr
+const MovieItem = ({arr, number}) => {
+  const [open, setOpen] = useState(false)
+  const dialog = useRef(null)
+  const trigger = useRef(null)
+
+  useEffect(() => {
+    const element = dialog.current
+    if (open && element && !element.open) element.showModal()
+  }, [open])
+
+  const close = () => {
+    if (dialog.current && dialog.current.open) dialog.current.close()
+    setOpen(false)
+    if (trigger.current) trigger.current.focus()
+  }
 
   return (
-    <>
-      <Popup
-        trigger={
-          <button className="trigger-button" type="button">
-            <div>
-              <img src={thumbnailUrl} alt="thumbnail" />
-            </div>
-          </button>
-        }
-        modal
-        position="right center"
-      >
-        {close => (
-          <div className="popupslit">
-            <button
-              type="button"
-              data-testid="closeButton"
-              className="btn"
-              onClick={close}
-            >
-              <IoMdClose />
-            </button>
-            <span>
-              <VideoPlayer videoUrl={videoUrl} />
-            </span>
-            <p>{categoryId}</p>
-          </div>
-        )}
-      </Popup>
-    </>
+    <div>
+      <button ref={trigger} className="trigger-button" type="button" onClick={() => setOpen(true)}>
+        <img src={arr.thumbnailUrl} alt={'Play ' + arr.categoryId.toLowerCase() + ' video ' + number} />
+      </button>
+      {open && (
+        <dialog
+          ref={dialog}
+          className="video-dialog"
+          aria-label="Video player"
+          onCancel={event => { event.preventDefault(); close() }}
+          onClick={event => { if (event.target === dialog.current) close() }}
+        >
+          <button type="button" onClick={close} aria-label="Close video">Close</button>
+          <VideoPlayer videoUrl={arr.videoUrl} />
+        </dialog>
+      )}
+    </div>
   )
 }
 

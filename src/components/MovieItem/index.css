@@ -1,15 +1,18 @@
-/* Write your CSS here */
-.popupslit {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-.btn {
-  align-self: flex-end;
-  background-color: none;
-  border: none;
-}
-.player1 {
+.trigger-button {
+  display: block;
   width: 100%;
+  padding: 0;
+  border: 0;
+  background: black;
+  cursor: pointer;
 }
+.trigger-button img { display: block; width: 100%; }
+.video-dialog {
+  width: min(90vw, 800px);
+  max-width: 90vw;
+  border: 0;
+  background: #171717;
+  color: white;
+}
+.video-dialog::backdrop { background: rgb(0 0 0 / 75%); }
+.video-dialog > button { display: block; margin: 0 0 12px auto; }

@@ -1,13 +1,19 @@
-import ReactPlayer from 'react-player'
+import {youtubeEmbedUrl} from '../../utils/video.mjs'
 
-const VideoPlayer = props => {
-  const {videoUrl} = props
+const VideoPlayer = ({videoUrl}) => {
+  const url = youtubeEmbedUrl(videoUrl)
+  if (!url) return <p role="alert">Video unavailable.</p>
   return (
     <div className="video-container">
-      <div className="responsive-container">
-        <ReactPlayer url={videoUrl} controls />
-      </div>
+      <iframe
+        title="Video player"
+        src={url}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+        style={{width: '100%', aspectRatio: '16 / 9', border: 0}}
+      />
     </div>
   )
 }
+
 export default VideoPlayer

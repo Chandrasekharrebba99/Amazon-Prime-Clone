@@ -1,8 +1,26 @@
 .slider-container {
   background-color: black;
-  padding: 40px;
+  padding: 24px;
 }
-
-.trigger-button {
-  background-color: black;
+.slider-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.slider-track > * {
+  flex: 0 0 calc((100% - 48px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.slider-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .slider-track > * { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 480px) {
+  .slider-track > * { flex-basis: 85%; }
 }
