@@ -13,3 +13,8 @@ export function youtubeEmbedUrl(value) {
     return null
   }
 }
+
+export function scrollBounds(position, viewport, content) {
+  const end = Math.max(0, content - viewport)
+  return {canPrevious: position > 1 && end > 0, canNext: position < end - 1}
+}
